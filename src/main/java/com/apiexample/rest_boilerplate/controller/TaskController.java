@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+
 @RestController
 @RequestMapping("/api/v1/tasks")
 public class TaskController {
@@ -44,6 +45,7 @@ public class TaskController {
 public ResponseEntity<List<TaskResponse>> getAllTasks() {
 
     List<TaskResponse> response = service.getAllTasks()
+
             .stream()
             .map(task -> new TaskResponse(
                     task.getId(),
@@ -54,4 +56,28 @@ public ResponseEntity<List<TaskResponse>> getAllTasks() {
 
     return ResponseEntity.ok(response);
 }
+@GetMapping("/{id}")
+public ResponseEntity<TaskResponse> getTaskById(@PathVariable Long id) {
+
+    Task task = service.getTaskById(id);
+
+    TaskResponse response = new TaskResponse(
+            task.getId(),
+            task.getTitle(),
+            task.isCompleted()
+    );
+
+    return ResponseEntity.ok(response);
 }
+
+@DeleteMapping("/{id}")
+public ResponseEntity<Void> deleteTaskById(@PathVariable Long id) {
+
+    service.deleteTaskById(id);
+
+    return ResponseEntity.noContent().build();
+}
+
+}
+
+
